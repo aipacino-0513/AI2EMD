@@ -1,0 +1,16 @@
+ase == 3.23.0
+bel-resources == 0.0.3
+biopandas == 0.5.1
+biopython == 1.85
+bioregistry == 0.12.0
+cp2k-tools == 0.0.9
+Cp2kData == 0.7.2
+deepmd-kit == 3.1.0
+dpdata == 0.2.22
+matplotlib == 3.9.4
+MDAnalysis == 2.7.0
+MiniSom == 2.3.5
+numpy == 1.26.4
+openpyxl == 3.1.5
+scikit-learn == 1.6.1
+torch == 2.4.0
