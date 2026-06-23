@@ -1,0 +1,33 @@
+; Created by Sobtop (http://sobereva.com/soft/sobtop) Version 1.0(dev5) on 2025-10-29
+
+[ moleculetype ]
+; name          nrexcl
+BF4-       3
+
+[ atoms ]
+;  Index   type   residue  resname   atom        cgnr     charge       mass
+     1     f          1      MOL     F1            1   -0.50218187   18.998403
+     2     f          1      MOL     F2            2   -0.50209376   18.998403
+     3     f          1      MOL     F3            3   -0.50191081   18.998403
+     4     f          1      MOL     F4            4   -0.50217390   18.998403
+     5     UF_B       1      MOL     B5            5    1.00836034   10.811028
+ 
+[ bonds ]
+; atom_i  atom_j  functype      r0 (nm)    k (kJ/mol/nm^2)
+    1       5         1        0.140423     2.500000E+05     ; F1-B5 (f-UF_B) missing and simply guessed
+    2       5         1        0.140436     2.500000E+05     ; F2-B5 (f-UF_B) missing and simply guessed
+    3       5         1        0.140391     2.500000E+05     ; F3-B5 (f-UF_B) missing and simply guessed
+    4       5         1        0.140443     2.500000E+05     ; F4-B5 (f-UF_B) missing and simply guessed
+ 
+[ angles ]
+; atom_i  atom_j  atom_k  functype    a0 (Deg.)  k (kJ/mol/rad^2)
+    1       5       2         1       109.489      5.000000E+02     ; F1-B5-F2 (f-UF_B-f) missing and simply guessed
+    1       5       3         1       109.502      5.000000E+02     ; F1-B5-F3 (f-UF_B-f) missing and simply guessed
+    1       5       4         1       109.433      5.000000E+02     ; F1-B5-F4 (f-UF_B-f) missing and simply guessed
+    2       5       3         1       109.479      5.000000E+02     ; F2-B5-F3 (f-UF_B-f) missing and simply guessed
+    2       5       4         1       109.458      5.000000E+02     ; F2-B5-F4 (f-UF_B-f) missing and simply guessed
+    3       5       4         1       109.466      5.000000E+02     ; F3-B5-F4 (f-UF_B-f) missing and simply guessed
+
+; No pair needs to generate
+
+; No improper needs to generate

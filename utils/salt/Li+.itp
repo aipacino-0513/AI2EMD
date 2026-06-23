@@ -1,0 +1,7 @@
+[ moleculetype ]
+; name nrexcl
+Li+ 3
+
+[ atoms ]
+; Index type residue resname atom cgnr charge mass
+1 Li+ 1 Li LI 1 0.80000000 6.940037

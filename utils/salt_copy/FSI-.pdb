@@ -1,0 +1,21 @@
+TITLE       Required
+REMARK   1 File created by GaussView 6.0.16
+HETATM    1  N           0       0.008   0.719  -0.072                       N
+HETATM    2  S           0       1.497   0.020  -0.145                       S
+HETATM    3  O           0       1.520  -1.220  -0.887                       O
+HETATM    4  O           0       2.428   1.104  -0.379                       O
+HETATM    5  F           0       1.685  -0.398   1.407                       F
+HETATM    6  S           0      -1.403  -0.064  -0.131                       S
+HETATM    7  O           0      -2.347   1.087  -0.074                       O
+HETATM    8  O           0      -1.603  -1.113  -1.100                       O
+HETATM    9  F           0      -1.540  -0.758   1.316                       F
+END
+CONECT    1    2    6
+CONECT    2    1    3    4    5
+CONECT    3    2
+CONECT    4    2
+CONECT    5    2
+CONECT    6    1    7    8    9
+CONECT    7    6
+CONECT    8    6
+CONECT    9    6

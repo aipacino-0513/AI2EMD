@@ -1,0 +1,123 @@
+; Created by Sobtop (http://sobereva.com/soft/sobtop) Version 1.0(dev5) on 2025-10-29
+
+[ moleculetype ]
+; name          nrexcl
+BOB-       3
+
+[ atoms ]
+;  Index   type   residue  resname   atom        cgnr     charge       mass
+     1     c          1      MOL     C1            1    0.57497540   12.010736
+     2     c          1      MOL     C2            2    0.57523861   12.010736
+     3     c          1      MOL     C3            3    0.57504467   12.010736
+     4     c          1      MOL     C4            4    0.57435904   12.010736
+     5     os         1      MOL     O5            5   -0.47696152   15.999405
+     6     os         1      MOL     O6            6   -0.47755506   15.999405
+     7     os         1      MOL     O7            7   -0.47647264   15.999405
+     8     os         1      MOL     O8            8   -0.47602863   15.999405
+     9     o          1      MOL     O9            9   -0.53653256   15.999405
+    10     o          1      MOL     O10          10   -0.53738286   15.999405
+    11     o          1      MOL     O11          11   -0.53744091   15.999405
+    12     o          1      MOL     O12          12   -0.53640772   15.999405
+    13     UF_B       1      MOL     B13          13    0.75516419   10.811028
+ 
+[ bonds ]
+; atom_i  atom_j  functype      r0 (nm)    k (kJ/mol/nm^2)
+    1       2         1        0.154820     2.440946E+05     ; C1-C2, prebuilt c-c
+    1       5         1        0.135840     3.270214E+05     ; C1-O5, prebuilt c-os
+    1      11         1        0.121830     5.336274E+05     ; C1-O11, prebuilt c-o
+    2       6         1        0.135840     3.270214E+05     ; C2-O6, prebuilt c-os
+    2      12         1        0.121830     5.336274E+05     ; C2-O12, prebuilt c-o
+    3       4         1        0.154820     2.440946E+05     ; C3-C4, prebuilt c-c
+    3       7         1        0.135840     3.270214E+05     ; C3-O7, prebuilt c-os
+    3       9         1        0.121830     5.336274E+05     ; C3-O9, prebuilt c-o
+    4       8         1        0.135840     3.270214E+05     ; C4-O8, prebuilt c-os
+    4      10         1        0.121830     5.336274E+05     ; C4-O10, prebuilt c-o
+    5      13         1        0.147601     2.500000E+05     ; O5-B13 (os-UF_B) missing and simply guessed
+    6      13         1        0.146933     2.500000E+05     ; O6-B13 (os-UF_B) missing and simply guessed
+    7      13         1        0.146934     2.500000E+05     ; O7-B13 (os-UF_B) missing and simply guessed
+    8      13         1        0.147601     2.500000E+05     ; O8-B13 (os-UF_B) missing and simply guessed
+ 
+[ angles ]
+; atom_i  atom_j  atom_k  functype    a0 (Deg.)  k (kJ/mol/rad^2)
+    2       1       5         1       111.410      5.690240E+02     ; C2-C1-O5, prebuilt c-c-os
+    2       1      11         1       120.850      5.623296E+02     ; C2-C1-O11, prebuilt c-c-o
+    5       1      11         1       123.250      6.301104E+02     ; O5-C1-O11, prebuilt o-c-os
+    1       2       6         1       111.410      5.690240E+02     ; C1-C2-O6, prebuilt c-c-os
+    1       2      12         1       120.850      5.623296E+02     ; C1-C2-O12, prebuilt c-c-o
+    6       2      12         1       123.250      6.301104E+02     ; O6-C2-O12, prebuilt o-c-os
+    4       3       7         1       111.410      5.690240E+02     ; C4-C3-O7, prebuilt c-c-os
+    4       3       9         1       120.850      5.623296E+02     ; C4-C3-O9, prebuilt c-c-o
+    7       3       9         1       123.250      6.301104E+02     ; O7-C3-O9, prebuilt o-c-os
+    3       4       8         1       111.410      5.690240E+02     ; C3-C4-O8, prebuilt c-c-os
+    3       4      10         1       120.850      5.623296E+02     ; C3-C4-O10, prebuilt c-c-o
+    8       4      10         1       123.250      6.301104E+02     ; O8-C4-O10, prebuilt o-c-os
+    1       5      13         1       110.025      5.000000E+02     ; C1-O5-B13 (c-os-UF_B) missing and simply guessed
+    2       6      13         1       110.139      5.000000E+02     ; C2-O6-B13 (c-os-UF_B) missing and simply guessed
+    3       7      13         1       110.138      5.000000E+02     ; C3-O7-B13 (c-os-UF_B) missing and simply guessed
+    4       8      13         1       110.025      5.000000E+02     ; C4-O8-B13 (c-os-UF_B) missing and simply guessed
+    5      13       6         1       105.203      5.000000E+02     ; O5-B13-O6 (os-UF_B-os) missing and simply guessed
+    5      13       7         1       111.678      5.000000E+02     ; O5-B13-O7 (os-UF_B-os) missing and simply guessed
+    5      13       8         1       111.508      5.000000E+02     ; O5-B13-O8 (os-UF_B-os) missing and simply guessed
+    6      13       7         1       111.722      5.000000E+02     ; O6-B13-O7 (os-UF_B-os) missing and simply guessed
+    6      13       8         1       111.679      5.000000E+02     ; O6-B13-O8 (os-UF_B-os) missing and simply guessed
+    7      13       8         1       105.203      5.000000E+02     ; O7-B13-O8 (os-UF_B-os) missing and simply guessed
+ 
+[ dihedrals ] ; propers
+; atom_i  atom_j  atom_k  atom_l  functype   d0 (Deg.)   k (kJ/mol/rad^2)    ; Case of functype=2
+; atom_i  atom_j  atom_k  atom_l  functype  phase (Deg.)  kd (kJ/mol) pn     ; Case of functype=9
+    1       2       6      13         9       180.000      11.29680    2     ; C1-C2-O6-B13, prebuilt X-c-os-X
+    1       5      13       6         9         0.000       0.00000    1     ; C1-O5-B13-O6 (c-os-UF_B-os) missing
+    1       5      13       7         9         0.000       0.00000    1     ; C1-O5-B13-O7 (c-os-UF_B-os) missing
+    1       5      13       8         9         0.000       0.00000    1     ; C1-O5-B13-O8 (c-os-UF_B-os) missing
+    2       1       5      13         9       180.000      11.29680    2     ; C2-C1-O5-B13, prebuilt X-c-os-X
+    2       6      13       5         9         0.000       0.00000    1     ; C2-O6-B13-O5 (c-os-UF_B-os) missing
+    2       6      13       7         9         0.000       0.00000    1     ; C2-O6-B13-O7 (c-os-UF_B-os) missing
+    2       6      13       8         9         0.000       0.00000    1     ; C2-O6-B13-O8 (c-os-UF_B-os) missing
+    3       4       8      13         9       180.000      11.29680    2     ; C3-C4-O8-B13, prebuilt X-c-os-X
+    3       7      13       5         9         0.000       0.00000    1     ; C3-O7-B13-O5 (c-os-UF_B-os) missing
+    3       7      13       6         9         0.000       0.00000    1     ; C3-O7-B13-O6 (c-os-UF_B-os) missing
+    3       7      13       8         9         0.000       0.00000    1     ; C3-O7-B13-O8 (c-os-UF_B-os) missing
+    4       3       7      13         9       180.000      11.29680    2     ; C4-C3-O7-B13, prebuilt X-c-os-X
+    4       8      13       5         9         0.000       0.00000    1     ; C4-O8-B13-O5 (c-os-UF_B-os) missing
+    4       8      13       6         9         0.000       0.00000    1     ; C4-O8-B13-O6 (c-os-UF_B-os) missing
+    4       8      13       7         9         0.000       0.00000    1     ; C4-O8-B13-O7 (c-os-UF_B-os) missing
+    5       1       2       6         9       180.000       1.25520    2     ; O5-C1-C2-O6, prebuilt X-c-c-X
+    5       1       2      12         9       180.000       1.25520    2     ; O5-C1-C2-O12, prebuilt X-c-c-X
+    6       2       1      11         9       180.000       1.25520    2     ; O6-C2-C1-O11, prebuilt X-c-c-X
+    7       3       4       8         9       180.000       1.25520    2     ; O7-C3-C4-O8, prebuilt X-c-c-X
+    7       3       4      10         9       180.000       1.25520    2     ; O7-C3-C4-O10, prebuilt X-c-c-X
+    8       4       3       9         9       180.000       1.25520    2     ; O8-C4-C3-O9, prebuilt X-c-c-X
+    9       3       4      10         9       180.000       1.25520    2     ; O9-C3-C4-O10, prebuilt X-c-c-X
+    9       3       7      13         9       180.000      11.29680    2     ; O9-C3-O7-B13, prebuilt X-c-os-X
+   10       4       8      13         9       180.000      11.29680    2     ; O10-C4-O8-B13, prebuilt X-c-os-X
+   11       1       2      12         9       180.000       1.25520    2     ; O11-C1-C2-O12, prebuilt X-c-c-X
+   11       1       5      13         9       180.000      11.29680    2     ; O11-C1-O5-B13, prebuilt X-c-os-X
+   12       2       6      13         9       180.000      11.29680    2     ; O12-C2-O6-B13, prebuilt X-c-os-X
+
+[ pairs ] ; Yielded based on rotatable dihedrals
+; atom_i  atom_j  functype
+    1       7         1     ; C1-O5-B13-O7
+    1       8         1     ; C1-O5-B13-O8
+    2       7         1     ; C2-O6-B13-O7
+    2       8         1     ; C2-O6-B13-O8
+    3       5         1     ; C3-O7-B13-O5
+    3       6         1     ; C3-O7-B13-O6
+    4       5         1     ; C4-O8-B13-O5
+    4       6         1     ; C4-O8-B13-O6
+    5      12         1     ; O5-C1-C2-O12
+    6      11         1     ; O6-C2-C1-O11
+    7      10         1     ; O7-C3-C4-O10
+    8       9         1     ; O8-C4-C3-O9
+    9      10         1     ; O9-C3-C4-O10
+    9      13         1     ; O9-C3-O7-B13
+   10      13         1     ; O10-C4-O8-B13
+   11      12         1     ; O11-C1-C2-O12
+   11      13         1     ; O11-C1-O5-B13
+   12      13         1     ; O12-C2-O6-B13
+ 
+[ dihedrals ] ; impropers
+; atom_i  atom_j  atom_k  atom_l  functype  phase (Deg.)  kd (kJ/mol)  pn
+    2       5       1      11         4       180.000      43.93200    2     ; C2-O5-C1-O11, prebuilt X-X-c-o
+    1       6       2      12         4       180.000      43.93200    2     ; C1-O6-C2-O12, prebuilt X-X-c-o
+    4       7       3       9         4       180.000      43.93200    2     ; C4-O7-C3-O9, prebuilt X-X-c-o
+    3       8       4      10         4       180.000      43.93200    2     ; C3-O8-C4-O10, prebuilt X-X-c-o
