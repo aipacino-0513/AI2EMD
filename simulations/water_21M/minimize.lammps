@@ -1,0 +1,54 @@
+# Energy minimization script with force and energy monitoring and final structure output
+
+# Tolerance parameters
+variable        ETOL            equal 1.0e-8      # Energy convergence tolerance
+variable        FTOL            equal 1.0e-6      # Force convergence tolerance
+variable        MAXITER         equal 10000       # Maximum iterations
+variable        MAXEVAL         equal 100000      # Maximum force evaluations
+
+# System setup
+units           metal
+boundary        p p p
+atom_style      atomic
+
+neighbor        1.0 bin
+
+log minimize.log
+
+box             tilt large
+read_data       mix.data
+change_box      all triclinic
+
+# Atomic masses
+mass 1 6.941
+mass 2 30.973762
+mass 3 18.998403
+mass 4 10.811
+mass 5 12.0107
+mass 6 14.0067
+mass 7 15.9994
+mass 8 28.0855
+mass 9 32.065
+mass 10 35.453
+mass 11 1.00794
+
+# Potential function
+pair_style      deepmd /home/aipacino/AI2EMD/hierarchical_active_learning_plus/BaseModels/model_top2_v0/model-compress.pth
+pair_coeff      * *
+
+# Enhanced thermo output
+thermo_style    custom step pe etotal  press vol 
+thermo          10
+
+# Dump trajectory during minimization
+# dump            1 all custom 10 minimize.lammpstrj id type x y z fx fy fz
+dump 1 all custom 10 minimize.lammpstrj id type element x y z
+dump_modify 1 element Li P F B C N O Si S Cl H sort id
+
+# Energy minimization
+min_style       cg
+minimize        ${ETOL} ${FTOL} ${MAXITER} ${MAXEVAL}
+
+# Write final minimized structure to file
+write_data      minimize.data 
+

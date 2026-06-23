@@ -1,0 +1,57 @@
+variable        NSTEPS          equal 2000000
+variable        THERMO_FREQ     equal 1000
+variable        DUMP_FREQ       equal 1000
+variable        RESTART_FREQ    equal 200000  # 添加重启文件输出频率
+variable        TEMP            equal 298.000000
+variable        PRES            equal 1.000000
+variable        TAU_T           equal 0.050000
+variable        TAU_P           equal 0.500000
+
+units           metal
+boundary        p p p
+atom_style      atomic
+
+neighbor        1.0 bin
+
+log nvt_generate.log
+
+box             tilt large
+read_data       npt_equilibrium.data
+change_box      all triclinic
+
+mass 1 6.941
+mass 2 30.973762
+mass 3 18.998403
+mass 4 10.811
+mass 5 12.0107
+mass 6 14.0067
+mass 7 15.9994
+mass 8 28.0855
+mass 9 32.065
+mass 10 35.453
+mass 11 1.00794
+
+pair_style	deepmd /home/aipacino/AI2EMD/hierarchical_active_learning_plus/BaseModels_float32/model_top2_v0/model-compress.pth
+pair_coeff      * *
+
+# 添加压力输出文件
+fix pressure_output all print ${THERMO_FREQ} "$(step) $(pxy) $(pxz) $(pyz)" file pressure.data screen no
+
+thermo_style    custom step temp pe ke etotal press vol lx ly lz pxy pxz pyz
+thermo          ${THERMO_FREQ}
+# dump            1 all custom ${DUMP_FREQ} nvt_generate.lammpstrj id type element x y z
+dump 1 all custom ${DUMP_FREQ} nvt_generate.lammpstrj id type element x y z
+dump_modify 1 element Li P F B C N O Si S Cl H sort id
+
+dump 2 all xyz ${DUMP_FREQ} nvt.xyz
+dump_modify 2 element Li P F B C N O Si S Cl H sort id
+
+# 添加restart文件输出
+restart         ${RESTART_FREQ} nvt_generate.restart.*  # 重启文件，每10000步输出一次
+
+velocity        all create ${TEMP} 23456789
+fix             1 all nvt temp ${TEMP} ${TEMP} ${TAU_T}
+
+timestep        0.0005000
+run             ${NSTEPS}
+# 在运行结束后写入最终的重启文件
