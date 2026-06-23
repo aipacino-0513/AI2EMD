@@ -22,12 +22,13 @@ To get started with AI<sup>2</sup>EMD, please ensure that your environment meets
 
 ### Prerequisites
 
-- `ase == 3.23.0`
 - `Deepmd-kit >= 3.0.1`
 - `LAMMPS >= 2024.8.29`
-- `MDAnalysis == 2.7.0`
+- `GROMACS >= 2024`
+- `Multiwfn >= 2025`
+- `Sobtop >= 1.0`
 - `CUDA >= 12.0`
-- `PyTorch >= 2.4`
+- `PyTorch >= 2.4.0`
 
 ### Installation
 
@@ -37,3 +38,32 @@ Clone the repository and install the required dependencies:
 git clone https://github.com/aipacino-0513/AI2EMD.git
 cd AI2EMD
 pip install -r requirements.txt
+```
+
+---
+
+## 🛠 Usage
+
+### 1. Hierarchical Active Learning
+
+Before running the workflow, please modify the configuration file paths in `active_learning/solvent_processor` according to your local environment.
+
+To execute the compositional and conformational active learning iterations:
+
+```bash
+# Run Compositional Active Learning
+python active_learning_compositional.py --cores 192 --iter_number 1
+
+# Run Conformational Active Learning
+python active_learning_conformational.py --cores 192 --iter_number 1
+```
+
+### 2. Dynamic Ensemble Selection
+
+This module recommends the optimal inference model for a given system. Taking the EC (Ethylene Carbonate) system as an example:
+
+```bash
+python dynamic_ensemble.py -s "O=C1OCCO1" -f test.gro
+```
+
+**Output:** The script will output the file path of the recommended optimal inference model.
